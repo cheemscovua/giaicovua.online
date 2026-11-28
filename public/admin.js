@@ -2,6 +2,13 @@ const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const dateVN=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(t));
 const showDate=d=>d?d.split('-').reverse().join('/'):'';
+let presetLoaded=false;
+const presetText=p=>(p.label||'Đề xuất')+' ('+showDate(p.from)+' – '+showDate(p.to)+')';
+function renderPreset(){
+  const p=state.preset;
+  if(!presetLoaded){$('preset-from').value=p?.from||'';$('preset-to').value=p?.to||'';$('preset-label').value=p?.label||'';$('preset-default').checked=!!p?.isDefault;presetLoaded=true;}
+  $('preset-summary').textContent=p?'Trang chủ đang có lựa chọn: '+presetText(p)+(p.isDefault?' · được chọn sẵn khi mở trang.':'.'):'Chưa bật khoảng đề xuất.';
+}
 let state={tournaments:[],display:{from:'',to:''},deleted:[],job:{}},selected=new Set(),listKey='',displayLoaded=false;
 
 async function action(url,payload,{reload=true}={}){
@@ -121,7 +128,7 @@ async function load(force=false){
     $('progress').max=job.total||1;$('progress').value=job.done;
     $('errors').textContent=job.errors.join('\n');
     for(const id of ['scan-custom','sync','refresh','scan-all','refresh-all'])$(id).disabled=job.running;
-    renderDisplay();renderDeleted();
+    renderDisplay();renderPreset();renderDeleted();
     // Chỉ vẽ lại danh sách khi dữ liệu thay đổi để không mất thao tác đang dở.
     const key=JSON.stringify([tournaments,job.running,s.display]);
     if(force||key!==listKey){listKey=key;renderList();}
@@ -173,3 +180,16 @@ for(const b of document.querySelectorAll('[data-bulk]'))b.onclick=async()=>{
 };
 
 load(true);setInterval(load,2500);
+
+$('preset-form').onsubmit=async e=>{
+  e.preventDefault();
+  const from=$('preset-from').value,to=$('preset-to').value;
+  if(from>to)return alert('Ngày bắt đầu phải trước hoặc bằng ngày kết thúc');
+  const j=await action('/api/admin/preset',{from,to,label:$('preset-label').value,isDefault:$('preset-default').checked});
+  if(j)alert('Đã lưu: '+presetText(j.preset));
+};
+$('preset-clear').onclick=async()=>{
+  if(!confirm('Tắt lựa chọn Đề xuất trên trang chủ?'))return;
+  presetLoaded=false;
+  await action('/api/admin/preset',{clear:true});
+};

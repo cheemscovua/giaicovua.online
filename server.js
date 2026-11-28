@@ -8,7 +8,7 @@ const rank=rankV2;
 let store=emptyStore();
 let job={running:false,message:'Chưa đồng bộ',done:0,total:0,errors:[]};
 
-function emptyStore(){return {tournaments:{},lastSync:null,rewards:[],display:{from:'',to:''},deleted:[]};}
+function emptyStore(){return {tournaments:{},lastSync:null,rewards:[],display:{from:'',to:''},deleted:[],preset:null};}
 function initDB(){
   fs.mkdirSync(dir,{recursive:true});
   db=new DatabaseSync(path.join(dir,'arena.sqlite'));
@@ -17,7 +17,7 @@ function initDB(){
   const meta=db.prepare('SELECT value FROM meta WHERE key=?');
   const read=(k,def)=>JSON.parse(meta.get(k)?.value||JSON.stringify(def));
   if(rows.length||meta.get('lastSync')){
-    store={tournaments:Object.fromEntries(rows.map(r=>{const t=JSON.parse(r.body);return [t.id,t];})),lastSync:read('lastSync',null),rewards:read('rewards',[]),display:read('display',{from:'',to:''}),deleted:read('deleted',[])};
+    store={tournaments:Object.fromEntries(rows.map(r=>{const t=JSON.parse(r.body);return [t.id,t];})),lastSync:read('lastSync',null),rewards:read('rewards',[]),display:read('display',{from:'',to:''}),deleted:read('deleted',[]),preset:read('preset',null)};
   }else if(fs.existsSync(file)){
     store={...emptyStore(),...JSON.parse(fs.readFileSync(file,'utf8'))};save();
   }
@@ -37,7 +37,7 @@ function save(){
     meta.run('lastSync',JSON.stringify(store.lastSync));
     meta.run('rewards',JSON.stringify(store.rewards||[]));
     meta.run('display',JSON.stringify(store.display||{from:'',to:''}));
-    meta.run('deleted',JSON.stringify(store.deleted||[]));
+    meta.run('deleted',JSON.stringify(store.deleted||[]));meta.run('preset',JSON.stringify(store.preset||null));
     db.exec('COMMIT');
   }catch(e){db.exec('ROLLBACK');throw e;}
 }
@@ -127,7 +127,7 @@ const validUser=u=>/^[a-zA-Z0-9_-]{2,30}$/.test(u||'');
 function adminStatus(){
   return {
     job,lastSync:store.lastSync,rewards:store.rewards||[],config:{team,creator,name},
-    display:store.display||{from:'',to:''},deleted:store.deleted||[],
+    display:store.display||{from:'',to:''},deleted:store.deleted||[],preset:store.preset||null,
     publicCount:selected(new URLSearchParams()).length,
     tournaments:Object.values(store.tournaments).map(({results,...t})=>({...t,resultCount:results.length,winner:results.find(r=>r.rank===1)?.username||null,inDisplay:inDisplay(t)})),
   };
@@ -159,6 +159,14 @@ async function adminPost(req,u,send){
     case '/api/admin/display':{
       try{store.display=dateRange(p.from,p.to);}catch(e){return send({error:e.message},400);}
       save();return send({ok:true,display:store.display});
+    }
+    case '/api/admin/preset':{
+      if(p.clear){store.preset=null;save();return send({ok:true,preset:null});}
+      let r;try{r=dateRange(p.from,p.to);}catch(e){return send({error:e.message},400);}
+      if(!r.from||!r.to)return send({error:'Cần chọn đủ ngày bắt đầu và ngày kết thúc'},400);
+      const label=typeof p.label==='string'?p.label.trim():'';
+      if(label.length>60)return send({error:'Tên khoảng đề xuất tối đa 60 ký tự'},400);
+      store.preset={...r,label,isDefault:p.isDefault===true};save();return send({ok:true,preset:store.preset});
     }
     case '/api/admin/note':{
       const t=store.tournaments[p.id];if(!t)return send({error:'Không tìm thấy giải'},404);
@@ -193,7 +201,7 @@ function start(){
     if(u.pathname.startsWith('/api/admin')||u.pathname==='/admin'){if(!auth(req)){res.setHeader('WWW-Authenticate','Basic realm="Logic Arena Admin"');return send({error:'Yêu cầu mật khẩu quản trị'},401);}}
     if(req.method==='GET'&&u.pathname==='/api/data'){
       const ts=selected(u.searchParams),ranking=rank(ts);
-      return send({tournaments:ts.map(t=>({...t,note:undefined,results:t.results.filter(p=>p.rank<=20)})),ranking,lastSync:store.lastSync,display:store.display||{from:'',to:''},rewards:(store.rewards||[]).filter(r=>r.status==='awarded'),entries:ranking.reduce((s,p)=>s+p.top20,0)});
+      return send({tournaments:ts.map(t=>({...t,note:undefined,results:t.results.filter(p=>p.rank<=20)})),ranking,lastSync:store.lastSync,display:store.display||{from:'',to:''},preset:store.preset||null,rewards:(store.rewards||[]).filter(r=>r.status==='awarded'),entries:ranking.reduce((s,p)=>s+p.top20,0)});
     }
     if(req.method==='GET'&&u.pathname==='/api/profile'){
       const user=u.searchParams.get('user')||'';if(!validUser(user))return send({error:'Tài khoản không hợp lệ'},400);
