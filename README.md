@@ -55,3 +55,9 @@ Giữ lại data và .env khi nâng cấp. Trong quản trị chọn Quét toàn
 
 ## V2.4
 Bổ sung favicon SVG, biểu tượng tiêu đề, nhận diện thương hiệu và footer đồng nhất trên cả ba trang. Liên hệ Thầy Toàn: 0976093810 (bấm để gọi). Không thay đổi cơ sở dữ liệu.
+
+## V2.5 — Phạm vi hiển thị và quản lý giải
+- **Phạm vi hiển thị trang chủ**: trong /admin đặt Hiển thị từ ngày / Đến ngày rồi Lưu phạm vi. Trang chủ, hồ sơ kỳ thủ và CSV chỉ dùng giải đang tính có ngày bắt đầu (giờ VN) nằm trong khoảng này; giải ngoài khoảng vẫn được lưu. Nút Hiển thị tất cả bỏ giới hạn. Khi Quét theo bộ lọc, ô "Đặt khoảng ngày này làm phạm vi hiển thị trang chủ" (mặc định bật) tự đặt phạm vi theo khoảng quét. Lưu ý: nếu đặt Đến ngày, giải mới sau ngày đó (kể cả từ đồng bộ tự động) sẽ không hiện cho tới khi nới phạm vi.
+- **Quản lý giải đấu**: lọc theo tên/mã/ghi chú, ngày, trạng thái (đang hiện trang chủ, đang tính, không tính, ngoài phạm vi, ngoài chuỗi hằng ngày, thiếu dữ liệu). Chọn nhiều giải để Tính, Loại trừ, Tải lại kết quả hoặc Xóa. Mỗi giải có ghi chú nội bộ (không hiện công khai).
+- **Xóa giải**: gỡ khỏi dữ liệu và chặn nhập lại khi quét/đồng bộ tự động. Danh sách Giải đã xóa cho phép Bỏ chặn; sau đó quét lại để nhập.
+- Phạm vi hiển thị và danh sách giải đã xóa nằm trong bản sao lưu JSON và được `npm run restore` phục hồi. Không cần thay đổi thư mục data khi nâng cấp.
