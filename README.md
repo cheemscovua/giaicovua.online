@@ -52,3 +52,6 @@ Trong /admin, chọn Từ ngày, Đến ngày, nhập một phần tên giải v
 
 ## V2.3 — Lịch sử tham gia đầy đủ
 Giữ lại data và .env khi nâng cấp. Trong quản trị chọn Quét toàn bộ giải Arena (hoặc quét theo bộ lọc). Các giải cũ chưa có cờ fullResults sẽ được tải lại tự động, không cần xóa dữ liệu. API kết quả không còn giới hạn nb=20. Hồ sơ hiển thị tất cả thứ hạng trong các giải được tính, có bộ lọc Top 20/ngoài Top 20, tổng lượt tham gia và tỷ lệ Top 20. Các giải bị loại trừ không tính. Nếu còn giải chỉ lưu Top 20, hồ sơ cảnh báo dữ liệu thiếu và không hiện tỷ lệ. Tài khoản chưa từng vào Top 20 có thể tra cứu trực tiếp ở trang chủ. Chỉ những kỳ thủ xuất hiện trong kết quả API mới được ghi nhận.
+
+## V2.4
+Bổ sung favicon SVG, biểu tượng tiêu đề, nhận diện thương hiệu và footer đồng nhất trên cả ba trang. Liên hệ Thầy Toàn: 0976093810 (bấm để gọi). Không thay đổi cơ sở dữ liệu.
