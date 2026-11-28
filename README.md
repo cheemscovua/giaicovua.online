@@ -62,3 +62,9 @@ Bổ sung favicon SVG, biểu tượng tiêu đề, nhận diện thương hiệ
 - **Xóa giải**: gỡ khỏi dữ liệu và chặn nhập lại khi quét/đồng bộ tự động. Danh sách Giải đã xóa cho phép Bỏ chặn; sau đó quét lại để nhập.
 - Phạm vi hiển thị và danh sách giải đã xóa nằm trong bản sao lưu JSON và được `npm run restore` phục hồi. Không cần thay đổi thư mục data khi nâng cấp.
 - **Khoảng ngày đề xuất**: trong /admin, mục Khoảng ngày đề xuất trên trang chủ, chọn Từ ngày, Đến ngày, tên hiển thị (mặc định "Đề xuất") rồi Lưu đề xuất. Ô chọn khoảng thời gian trên trang chủ có thêm lựa chọn dạng "Đề xuất (22/09/2026 – 28/11/2026)", bên cạnh Toàn bộ, Tuần này, Tháng này, Năm nay. Bật "Chọn sẵn khi mở trang chủ" để trang chủ mở thẳng vào khoảng này. Tắt đề xuất để ẩn lựa chọn. Khoảng đề xuất vẫn nằm trong phạm vi hiển thị.
+
+## V3.0 — Cơ sở dữ liệu chuẩn hóa và giao diện quản trị mới
+- **Cơ sở dữ liệu**: SQLite `data/arena.sqlite` với các bảng `tournament`, `result` (mỗi kết quả một dòng, có chỉ mục), `reward`, `deleted_tournament`, `setting`. Mỗi thao tác chỉ ghi các dòng thay đổi (trước đây mỗi lần lưu ghi lại toàn bộ dữ liệu). Dữ liệu trang chủ, hồ sơ và CSV được lưu đệm trong bộ nhớ tới lần ghi kế tiếp.
+- **Nâng cấp tự động**: lần khởi động đầu, dữ liệu V2 được chuyển sang bảng mới; bảng cũ được giữ lại với tên `legacy_tournaments`, `legacy_meta`. Vẫn nên sao lưu thư mục `data` trước khi nâng cấp. Bản sao lưu JSON giữ định dạng cũ, nên `npm run restore` đọc được cả bản sao lưu từ V2.
+- **Mã nguồn**: `lib/db.js` (lớp dữ liệu), `server.js` (HTTP, đồng bộ Lichess), `metrics.js` (xếp hạng, hồ sơ).
+- **Quản trị**: chia tab Tổng quan & đồng bộ, Giải đấu, Trang chủ, Phần thưởng, Sao lưu. Bảng giải đấu cuộn trong khung, tiêu đề cố định, phân trang 50 giải, chuyển thành dạng thẻ trên điện thoại. Trang chỉ hỏi trạng thái tiến trình (vài chục byte) và tải lại toàn bộ khi tiến trình kết thúc. Tab Sao lưu có nút tải các bản sao lưu về máy.
