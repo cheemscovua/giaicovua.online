@@ -68,3 +68,21 @@ Bổ sung favicon SVG, biểu tượng tiêu đề, nhận diện thương hiệ
 - **Nâng cấp tự động**: lần khởi động đầu, dữ liệu V2 được chuyển sang bảng mới; bảng cũ được giữ lại với tên `legacy_tournaments`, `legacy_meta`. Vẫn nên sao lưu thư mục `data` trước khi nâng cấp. Bản sao lưu JSON giữ định dạng cũ, nên `npm run restore` đọc được cả bản sao lưu từ V2.
 - **Mã nguồn**: `lib/db.js` (lớp dữ liệu), `server.js` (HTTP, đồng bộ Lichess), `metrics.js` (xếp hạng, hồ sơ).
 - **Quản trị**: chia tab Tổng quan & đồng bộ, Giải đấu, Trang chủ, Phần thưởng, Sao lưu. Bảng giải đấu cuộn trong khung, tiêu đề cố định, phân trang 50 giải, chuyển thành dạng thẻ trên điện thoại. Trang chỉ hỏi trạng thái tiến trình (vài chục byte) và tải lại toàn bộ khi tiến trình kết thúc. Tab Sao lưu có nút tải các bản sao lưu về máy.
+
+## V4.0 — Giao diện hệ sinh thái, tải nhanh, Đợt giải
+- **Giao diện**: dùng chung bộ màu, phông, thanh đầu trang và chân trang với covua.online (`public/ecosystem.css`, `icons.svg`, `theme.js`). Có chế độ sáng/tối (ghi nhớ theo trình duyệt). Tên thương hiệu: GIẢI CỜ VUA.ONLINE.
+- **Tốc độ**:
+  - Tính xếp hạng nhanh hơn khoảng 10–20 lần (không tạo lại bộ định dạng ngày cho mỗi kết quả).
+  - `/api/data` chỉ gửi người vô địch của từng giải thay vì toàn bộ Top 20.
+  - Mọi phản hồi được nén gzip và có ETag (trả 304 khi không đổi).
+  - Khi đồng bộ, bộ đệm chỉ xóa một lần lúc xong; trang chủ và các đợt công khai được tính sẵn.
+  - Trang chủ phân trang bảng xếp hạng (50) và lịch sử giải (20).
+- **Đồng bộ**: nút “Đồng bộ ngay” và tự đồng bộ hằng ngày chỉ lấy `SYNC_RECENT` (mặc định 100) giải gần nhất. “Quét toàn bộ” (trong mục Nâng cao) mới lấy toàn bộ lịch sử.
+- **Đợt giải** thay cho “Phạm vi hiển thị” và “Khoảng đề xuất”. Mỗi đợt có tên, khoảng ngày, cờ Công khai và Mặc định. Khách thấy các đợt công khai; nếu bật “Cho khách xem Toàn bộ” thì thấy mọi giải đang tính. Khi nâng cấp, phạm vi hiển thị cũ thành đợt “Phạm vi hiển thị” (tắt xem Toàn bộ); khoảng đề xuất cũ thành một đợt cùng tên. Mỗi đợt có Xem trước (như khách, kể cả khi chưa công khai), Ảnh Top 10 (PNG 1080×1350) và Trao thưởng.
+- **Quản trị**:
+  - Tab Tổng quan có “Việc cần làm”: lỗi đồng bộ, giải chờ duyệt, giải thiếu dữ liệu, giải đang tính nhưng khách không thấy, phần thưởng chờ trao, lâu chưa đồng bộ.
+  - Giải ngoài chuỗi hằng ngày mới nhập được đánh dấu **Chờ duyệt**; giải có sẵn khi nâng cấp coi như đã duyệt.
+  - Bấm tên giải để mở ngăn chi tiết (kết quả, ghi chú, thao tác). Công tắc Tính/Không tính ngay trên từng dòng.
+  - Tính, loại trừ và xóa đều có nút **Hoàn tác** (xóa hoàn tác được trong 15 phút khi server chưa khởi động lại).
+  - Tab Phần thưởng gợi ý Top 10 của đợt, bấm “Trao” để điền sẵn biểu mẫu.
+- **Sao lưu**: định dạng JSON phiên bản 4 (có `seasons`, `showAll`); `npm run restore` vẫn đọc được bản sao lưu V1–V3.

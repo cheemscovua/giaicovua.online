@@ -1,1 +1,84 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hồ sơ kỳ thủ · Logic Arena</title><meta name="theme-color" content="#123c73"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css"></head><body><header><nav><a href="/"><img class="nav-logo" src="/favicon.svg" width="36" height="36" alt=""> CỜ VUA LOGIC</a><a href="/">Bảng xếp hạng</a></nav><h1 id="name">Hồ sơ kỳ thủ</h1><p id="subtitle"></p></header><main><p id="status" role="status"></p><section id="stats" class="stats"></section><section class="panel"><h2><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="m8 12-3 9 7-3 7 3-3-9"/></svg> Danh hiệu tích lũy</h2><div id="badges" class="badges"></div><p id="next"></p><button id="poster" disabled>Tải ảnh vinh danh PNG</button></section><section class="panel"><h2><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l5-5 4 3 5-8"/></svg> Biểu đồ thành tích tích lũy</h2><canvas id="chart" width="1000" height="360" aria-label="Biểu đồ số lần lọt top 20"></canvas></section><section class="panel"><h2><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v9a4 4 0 0 1-8 0zM8 5H3v3a5 5 0 0 0 5 5m8-8h5v3a5 5 0 0 1-5 5m-4 3v5m-5 0h10"/></svg> Phần thưởng đã nhận</h2><div id="rewards"></div></section><section class="panel"><h2><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg> Lịch sử tham gia giải đấu</h2><label for="event-filter">Lọc kết quả</label> <select id="event-filter"><option value="all">Tất cả</option><option value="top">Top 20</option><option value="outside">Ngoài Top 20</option></select><div id="events"></div></section></main><footer class="site-footer"><div class="footer-grid"><section><a class="footer-brand" href="/"><img src="/favicon.svg" width="42" height="42" alt=""> <span>CỜ VUA LOGIC</span></a><p>Đấu trường cờ vua hằng ngày<br>Rèn luyện mỗi ngày · Chinh phục thử thách.</p></section><section><h2>Liên hệ học cờ vua</h2><p>Thầy Toàn – Cờ Vua Logic</p><a class="footer-phone" href="tel:0976093810"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.8-2.8 18 18 0 0 1-5.5-5.5A18 18 0 0 1 3.7 5.8 2 2 0 0 1 5.7 3.6h3a2 2 0 0 1 2 1.7l.5 2.6a2 2 0 0 1-.6 2l-1.3 1.3a14 14 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2-.6l2.6.5a2 2 0 0 1 1.3 1.6z"/></svg> 0976 093 810</a><p>Liên hệ tư vấn và đăng ký học cờ vua.</p></section><section><h2>Khám phá</h2><a href="/"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v9a4 4 0 0 1-8 0zM8 5H3v3a5 5 0 0 0 5 5m8-8h5v3a5 5 0 0 1-5 5m-4 3v5m-5 0h10"/></svg> Bảng xếp hạng</a><a href="https://lichess.org/team/covualogic" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M2 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M17 4a3 3 0 0 1 0 6m5 11v-3a5 5 0 0 0-4-5"/></svg> Tham gia CLB trên Lichess</a></section></div><div class="footer-bottom"><span>© Cờ Vua Logic · Đấu Trường Logic V3.0</span><span>Dữ liệu thi đấu từ Lichess</span></div></footer><script src="/profile.js"></script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hồ sơ kỳ thủ · GIẢI CỜ VUA.ONLINE</title>
+<meta name="theme-color" content="#1d1b16">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/ecosystem.css">
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="site-header"><div class="header-inner">
+  <a href="/" class="logo" aria-label="GIẢI CỜ VUA.ONLINE · Trang chủ"><img src="/favicon.svg" alt="" width="40" height="40"><span class="logo-text"><span class="logo-name">GIẢI CỜ VUA<span class="gold">.ONLINE</span></span><small>Giải đấu học sinh trên Lichess</small></span></a>
+  <nav id="nav" aria-label="Điều hướng chính">
+    <a href="/"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-home"/></svg>Trang chủ</a>
+    <a href="/#vinh-danh"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-star"/></svg>Vinh danh</a>
+    <a href="/#bang-xep-hang"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-trophy"/></svg>Bảng xếp hạng</a>
+    <a href="/#giai-dau"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-calendar"/></svg>Giải đấu</a>
+    <a href="/#tra-cuu" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-user"/></svg>Kỳ thủ</a>
+    <a class="eco" href="https://covua.online/" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-crown"/></svg>COVUA.ONLINE</a>
+  </nav>
+  <div class="header-actions">
+    <button class="icon-btn" id="ui-theme" type="button" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối"><svg class="ui-icon i-moon" aria-hidden="true"><use href="/icons.svg#i-moon"/></svg><svg class="ui-icon i-sun" aria-hidden="true"><use href="/icons.svg#i-sun"/></svg></button>
+    <button class="icon-btn" id="nav-toggle" type="button" aria-label="Mở menu" aria-controls="nav" aria-expanded="false"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-menu"/></svg></button>
+  </div>
+</div></header>
+
+<main id="main">
+  <div class="profile-head">
+    <div><span class="eyebrow">Hồ sơ kỳ thủ</span><h1 id="name">Hồ sơ kỳ thủ</h1><p id="subtitle"></p></div>
+    <div class="actions">
+      <a class="btn ghost" id="lichess" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-external"/></svg>Hồ sơ Lichess</a>
+      <button class="gold" id="poster" type="button" disabled><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-image"/></svg>Tải ảnh vinh danh</button>
+    </div>
+  </div>
+  <p id="status" class="status" role="status"></p>
+  <section class="stat-strip wide" id="stats"></section>
+
+  <div class="grid-2 section">
+    <section class="panel">
+      <span class="eyebrow">Danh hiệu tích lũy</span><h2>Chặng đường Top 20</h2>
+      <div id="badges" class="badges"></div>
+      <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+      <p id="next" class="muted"></p>
+    </section>
+    <section class="panel">
+      <span class="eyebrow">Phần thưởng</span><h2>Đã nhận</h2>
+      <div id="rewards" class="rewards"></div>
+    </section>
+  </div>
+
+  <section class="panel section">
+    <span class="eyebrow">Biểu đồ</span><h2>Thành tích tích lũy</h2>
+    <canvas id="chart" width="1000" height="340" role="img" aria-label="Biểu đồ số lần lọt Top 20 theo thời gian"></canvas>
+  </section>
+
+  <section class="section">
+    <div class="sectionhead"><div><span class="eyebrow">Lịch sử</span><h2>Các giải đã tham gia</h2></div>
+      <label>Lọc kết quả<select id="event-filter"><option value="all">Tất cả</option><option value="top">Top 20</option><option value="outside">Ngoài Top 20</option></select></label></div>
+    <div class="panel flush">
+      <ul class="events" id="events"></ul>
+      <div class="more"><span id="events-count" class="muted"></span><button type="button" id="events-more" hidden>Xem thêm</button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-cta"><div class="footer-cta-inner">
+    <div><span class="eyebrow">Học cờ vua cùng Thầy Toàn</span><strong>Muốn con tham gia giải hằng ngày?</strong><p>Liên hệ tư vấn và đăng ký học tại CLB Cờ Vua Logic.</p></div>
+    <a class="footer-phone" href="tel:0976093810"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-phone"/></svg>0976 093 810</a>
+  </div></div>
+  <div class="footer-inner">
+    <div class="footer-brand"><b>GIẢI CỜ VUA<span>.ONLINE</span></b><p>Bảng thành tích giải đấu học sinh trên Lichess. Một phần hệ sinh thái COVUA.ONLINE, học cùng Thầy Toàn Cờ Vua.</p></div>
+    <div class="footer-links"><b>Khám phá</b><a href="/#bang-xep-hang">Bảng xếp hạng</a><a href="/#vinh-danh">Vinh danh</a><a href="/#giai-dau">Lịch sử giải đấu</a></div>
+    <div class="footer-links"><b>Hệ sinh thái</b><a href="https://covua.online/" target="_blank" rel="noopener">COVUA.ONLINE <svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-external"/></svg></a><a href="https://lichess.org/team/covualogic" target="_blank" rel="noopener noreferrer">CLB trên Lichess <svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-external"/></svg></a></div>
+  </div>
+  <div class="footer-bottom"><span>© GIẢI CỜ VUA.ONLINE · Cờ Vua Logic</span><span>Dữ liệu thi đấu từ Lichess</span></div>
+</footer>
+<script src="/profile.js"></script>
+</body>
+</html>

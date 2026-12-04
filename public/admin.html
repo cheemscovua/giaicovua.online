@@ -3,65 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quản trị · Logic Arena</title>
-<meta name="theme-color" content="#123c73">
+<title>Quản trị · GIẢI CỜ VUA.ONLINE</title>
+<meta name="theme-color" content="#1d1b16">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/ecosystem.css">
 <link rel="stylesheet" href="/admin.css">
+<script src="/theme.js"></script>
 </head>
 <body class="admin">
-<header class="admin-top">
-  <a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt=""> CỜ VUA LOGIC</a>
-  <span class="admin-title">Quản trị giải đấu</span>
-  <span id="job-pill" class="pill">Đang tải…</span>
-  <a class="top-link" href="/" target="_blank" rel="noopener">Xem trang chủ ↗</a>
-</header>
+<header class="site-header"><div class="header-inner wide">
+  <a href="/" class="logo" aria-label="Trang chủ"><img src="/favicon.svg" alt="" width="36" height="36"><span class="logo-text"><span class="logo-name">GIẢI CỜ VUA<span class="gold">.ONLINE</span></span><small>Quản trị giải đấu</small></span></a>
+  <span id="job-pill" class="pill soft">Đang tải…</span>
+  <div class="header-actions">
+    <a class="btn ghost on-dark" href="/" target="_blank" rel="noopener"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-eye"/></svg><span class="hide-sm">Xem trang chủ</span></a>
+    <button class="icon-btn" id="ui-theme" type="button" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối"><svg class="ui-icon i-moon" aria-hidden="true"><use href="/icons.svg#i-moon"/></svg><svg class="ui-icon i-sun" aria-hidden="true"><use href="/icons.svg#i-sun"/></svg></button>
+  </div>
+</div></header>
 
 <div class="admin-shell">
   <nav class="tabs" aria-label="Mục quản trị">
-    <a href="#overview" data-tab="overview">Tổng quan &amp; đồng bộ</a>
-    <a href="#tournaments" data-tab="tournaments">Giải đấu <span class="count" id="tab-count"></span></a>
-    <a href="#homepage" data-tab="homepage">Trang chủ</a>
-    <a href="#rewards" data-tab="rewards">Phần thưởng</a>
-    <a href="#backup" data-tab="backup">Sao lưu</a>
+    <a href="#overview" data-tab="overview"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-home"/></svg>Tổng quan<span class="count warn" id="todo-count" hidden></span></a>
+    <a href="#tournaments" data-tab="tournaments"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-calendar"/></svg>Giải đấu<span class="count" id="tab-count"></span></a>
+    <a href="#seasons" data-tab="seasons"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-star"/></svg>Đợt giải<span class="count" id="season-count"></span></a>
+    <a href="#rewards" data-tab="rewards"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-trophy"/></svg>Phần thưởng<span class="count warn" id="reward-count" hidden></span></a>
+    <a href="#backup" data-tab="backup"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-archive"/></svg>Sao lưu</a>
   </nav>
 
   <main class="admin-main">
     <!-- TỔNG QUAN -->
     <section id="tab-overview" class="tab">
-      <div class="cards" id="stats"></div>
+      <div class="kpis" id="stats"></div>
 
       <div class="card">
-        <div class="card-head"><h2>Tiến trình đồng bộ</h2><span id="config" class="muted small"></span></div>
+        <div class="card-head"><div><span class="eyebrow">Việc cần làm</span><h2>Những việc nên xử lý</h2></div></div>
+        <ul class="todo" id="todo"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><span class="eyebrow">Đồng bộ Lichess</span><h2>Cập nhật kết quả</h2><p class="muted small" id="config"></p></div>
+          <button id="sync" data-job class="primary big" type="button"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-sync"/></svg>Đồng bộ ngay</button>
+        </div>
         <p id="status" role="status" class="status-line"></p>
         <progress id="progress" value="0" max="1"></progress>
         <p id="scan-summary" class="muted small"></p>
         <details id="errors-box" hidden><summary>Lỗi (<span id="error-count">0</span>)</summary><pre id="errors"></pre></details>
-      </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h2>Đồng bộ nhanh</h2>
-          <p class="muted small">Giải ngoài chuỗi hằng ngày được lưu nhưng mặc định không tính vào bảng xếp hạng.</p>
-          <div class="btn-grid">
-            <button id="sync" data-job>Đồng bộ giải mới</button>
-            <button id="scan-all" data-job class="secondary">Quét toàn bộ giải Arena</button>
-            <button id="refresh" data-job class="secondary">Tải lại kết quả chuỗi hằng ngày</button>
-            <button id="refresh-all" data-job class="secondary">Quét và tải lại tất cả</button>
+        <details class="advanced">
+          <summary><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-settings"/></svg>Nâng cao: quét toàn bộ, tải lại, quét theo bộ lọc</summary>
+          <div class="grid-2">
+            <div>
+              <p class="muted small">“Đồng bộ ngay” chỉ lấy các giải gần nhất (nhanh). Dùng các nút dưới khi cần nhập lịch sử cũ hoặc sửa dữ liệu. Giải ngoài chuỗi hằng ngày được lưu nhưng chờ duyệt, chưa tính.</p>
+              <div class="btn-grid">
+                <button id="scan-all" data-job type="button">Quét toàn bộ giải Arena</button>
+                <button id="refresh" data-job type="button">Tải lại chuỗi hằng ngày</button>
+                <button id="refresh-all" data-job type="button">Quét và tải lại tất cả</button>
+              </div>
+            </div>
+            <form id="scan-form" class="form-grid">
+              <label>Từ ngày<input type="date" id="scan-from"></label>
+              <label>Đến ngày<input type="date" id="scan-to"></label>
+              <label class="span-2">Tên giải chứa<input id="scan-title" maxlength="200" placeholder="Ví dụ: Luyện Tập Hằng Ngày"></label>
+              <label class="span-2">Chế độ<select id="scan-mode"><option value="new">Chỉ nhập giải chưa lưu</option><option value="refresh">Tải lại cả giải đã lưu</option></select></label>
+              <label class="check span-2"><input type="checkbox" id="scan-season"> Tạo đợt giải (chưa công khai) cho khoảng ngày này</label>
+              <div class="span-2 row"><button id="scan-custom" data-job type="submit">Quét theo bộ lọc</button><button type="reset" class="ghost">Xóa bộ lọc</button></div>
+            </form>
           </div>
-        </div>
-        <div class="card">
-          <h2>Quét theo bộ lọc</h2>
-          <form id="scan-form" class="form-grid">
-            <label>Từ ngày<input type="date" id="scan-from"></label>
-            <label>Đến ngày<input type="date" id="scan-to"></label>
-            <label class="span-2">Tên giải chứa<input id="scan-title" maxlength="200" placeholder="Ví dụ: Luyện Tập Hằng Ngày"></label>
-            <label class="span-2">Chế độ<select id="scan-mode"><option value="new">Chỉ nhập giải chưa lưu</option><option value="refresh">Tải lại cả giải đã lưu</option></select></label>
-            <label class="check span-2"><input type="checkbox" id="scan-display" checked> Đặt khoảng ngày này làm phạm vi hiển thị trang chủ</label>
-            <div class="span-2 row"><button id="scan-custom" data-job type="submit">Quét theo bộ lọc</button><button type="reset" class="ghost">Xóa bộ lọc</button></div>
-          </form>
-          <p class="muted small">Ngày tính theo giờ Việt Nam, gồm cả hai đầu. Tên giải không phân biệt hoa thường. Bỏ trống để không giới hạn.</p>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -73,8 +81,8 @@
           <label>Từ ngày<input type="date" id="m-from"></label>
           <label>Đến ngày<input type="date" id="m-to"></label>
           <label>Trạng thái<select id="m-status">
-            <option value="all">Tất cả</option><option value="public">Đang hiện trang chủ</option><option value="included">Đang tính</option>
-            <option value="excluded">Không tính</option><option value="outside">Ngoài phạm vi hiển thị</option><option value="other">Ngoài chuỗi hằng ngày</option><option value="partial">Thiếu dữ liệu</option>
+            <option value="all">Tất cả</option><option value="public">Đang công khai</option><option value="review">Chờ duyệt</option><option value="included">Đang tính</option>
+            <option value="excluded">Không tính</option><option value="hidden">Đang tính nhưng chưa công khai</option><option value="other">Ngoài chuỗi hằng ngày</option><option value="partial">Thiếu dữ liệu</option>
           </select></label>
           <button type="button" id="m-reset" class="ghost">Xóa lọc</button>
         </div>
@@ -82,83 +90,103 @@
           <label class="check"><input type="checkbox" id="m-all"> Chọn tất cả đang lọc</label>
           <span id="m-count" class="muted small"></span>
           <div class="row">
-            <button type="button" data-bulk="include" class="small">Tính vào thống kê</button>
-            <button type="button" data-bulk="exclude" class="small secondary">Loại trừ</button>
-            <button type="button" data-bulk="refresh" class="small secondary">Tải lại kết quả</button>
+            <button type="button" data-bulk="include" class="small primary">Tính vào thống kê</button>
+            <button type="button" data-bulk="exclude" class="small">Loại trừ</button>
+            <button type="button" data-bulk="refresh" class="small">Tải lại kết quả</button>
             <button type="button" data-bulk="delete" class="small danger">Xóa</button>
           </div>
         </div>
         <div class="table-wrap">
           <table class="manage">
-            <thead><tr><th class="c-check"></th><th>Giải đấu</th><th>Ngày (giờ VN)</th><th class="num">Kỳ thủ</th><th>Vô địch</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <thead><tr><th class="c-check"></th><th>Giải đấu</th><th>Ngày (giờ VN)</th><th class="num">Kỳ thủ</th><th>Vô địch</th><th>Trạng thái</th><th>Tính</th></tr></thead>
             <tbody id="events"></tbody>
           </table>
         </div>
         <div class="pager" id="pager"></div>
+        <p class="muted small">Bấm vào tên giải để xem Top 20, ghi chú và các thao tác.</p>
       </div>
       <div class="card">
         <details id="deleted-box"><summary>Giải đã xóa (<span id="deleted-count">0</span>) · bị chặn nhập lại khi quét</summary><div id="deleted" class="list"></div></details>
       </div>
     </section>
 
-    <!-- TRANG CHỦ -->
-    <section id="tab-homepage" class="tab" hidden>
-      <div class="grid-2">
-        <div class="card">
-          <h2>Phạm vi hiển thị trang chủ</h2>
-          <p class="muted small">Trang chủ, hồ sơ kỳ thủ và CSV chỉ dùng các giải <strong>đang tính</strong> có ngày bắt đầu trong khoảng này. Giải ngoài khoảng vẫn được lưu. Bỏ trống một đầu để không giới hạn.</p>
-          <form id="display-form" class="form-grid">
-            <label>Hiển thị từ ngày<input type="date" id="display-from"></label>
-            <label>Đến ngày<input type="date" id="display-to"></label>
-            <div class="span-2 row"><button type="submit">Lưu phạm vi</button><button type="button" id="display-clear" class="ghost">Hiển thị tất cả</button></div>
-          </form>
-          <p id="display-summary" class="note" role="status"></p>
-        </div>
-        <div class="card">
-          <h2>Khoảng ngày đề xuất</h2>
-          <p class="muted small">Thêm lựa chọn <strong>Đề xuất (từ ngày – đến ngày)</strong> vào ô chọn thời gian trên trang chủ, cạnh Toàn bộ, Tuần này, Tháng này, Năm nay.</p>
-          <form id="preset-form" class="form-grid">
-            <label>Từ ngày<input type="date" id="preset-from" required></label>
-            <label>Đến ngày<input type="date" id="preset-to" required></label>
-            <label class="span-2">Tên hiển thị (không bắt buộc)<input id="preset-label" maxlength="60" placeholder="Mặc định: Đề xuất"></label>
-            <label class="check span-2"><input type="checkbox" id="preset-default"> Chọn sẵn khi mở trang chủ</label>
-            <div class="span-2 row"><button type="submit">Lưu đề xuất</button><button type="button" id="preset-clear" class="ghost">Tắt đề xuất</button></div>
-          </form>
-          <p id="preset-summary" class="note" role="status"></p>
-        </div>
+    <!-- ĐỢT GIẢI -->
+    <section id="tab-seasons" class="tab" hidden>
+      <div class="card">
+        <div class="card-head"><div><span class="eyebrow">Hiển thị trên trang chủ</span><h2>Đợt giải</h2></div></div>
+        <p class="muted small">Mỗi đợt là một khoảng ngày có tên (ví dụ “Học kỳ I 2026”). Đợt <b>công khai</b> hiện trong ô chọn trên trang chủ; đợt <b>mặc định</b> được chọn sẵn khi mở trang. Chỉ giải <b>đang tính</b> mới được thống kê.</p>
+        <label class="check switch"><input type="checkbox" id="show-all"> Cho khách xem <b>Toàn bộ</b> các giải đang tính (kể cả ngoài các đợt)</label>
+        <p id="season-summary" class="note" role="status"></p>
+        <div class="seasons" id="seasons"></div>
+      </div>
+      <div class="card">
+        <h2>Thêm đợt giải</h2>
+        <form id="season-form" class="toolbar">
+          <label class="grow">Tên đợt<input id="season-name" required maxlength="80" placeholder="Ví dụ: Học kỳ I 2026"></label>
+          <label>Từ ngày<input type="date" id="season-from"></label>
+          <label>Đến ngày<input type="date" id="season-to"></label>
+          <label class="check"><input type="checkbox" id="season-published"> Công khai</label>
+          <button class="primary" type="submit">Thêm đợt</button>
+        </form>
+        <p class="muted small">Có thể bỏ trống một đầu: bỏ trống “Đến ngày” nghĩa là tới nay (giải mới tự vào đợt).</p>
       </div>
     </section>
 
     <!-- PHẦN THƯỞNG -->
     <section id="tab-rewards" class="tab" hidden>
-      <div class="card">
-        <h2>Thêm phần thưởng</h2>
-        <form id="reward-form" class="toolbar">
-          <label>Tài khoản<input id="username" required maxlength="30"></label>
-          <label>Loại<select id="type"><option value="cup">Cúp</option><option value="medal">Huy chương</option><option value="gift">Quà tặng</option></select></label>
-          <label class="grow">Tên phần thưởng<input id="title" required maxlength="120"></label>
-          <label>Trạng thái<select id="reward-status"><option value="pending">Chờ trao</option><option value="awarded">Đã trao</option></select></label>
-          <button>Lưu phần thưởng</button>
-        </form>
-        <p class="muted small">Chỉ phần thưởng "Đã trao" hiện công khai trên hồ sơ kỳ thủ.</p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="eyebrow">Gợi ý từ bảng xếp hạng</span><h2>Trao thưởng theo đợt</h2>
+          <label>Đợt giải<select id="award-season"></select></label>
+          <ol class="award-list" id="award-list"></ol>
+        </div>
+        <div class="card" id="reward-card">
+          <span class="eyebrow">Ghi nhận</span><h2>Thêm phần thưởng</h2>
+          <form id="reward-form" class="form-grid">
+            <label>Tài khoản<input id="username" required maxlength="30" pattern="[A-Za-z0-9_\-]{2,30}"></label>
+            <label>Loại<select id="type"><option value="cup">Cúp</option><option value="medal">Huy chương</option><option value="gift">Quà tặng</option></select></label>
+            <label class="span-2">Tên phần thưởng<input id="title" required maxlength="120"></label>
+            <label>Trạng thái<select id="reward-status"><option value="pending">Chờ trao</option><option value="awarded">Đã trao</option></select></label>
+            <div class="row end"><button class="primary">Lưu phần thưởng</button></div>
+          </form>
+          <p class="muted small">Chỉ phần thưởng “Đã trao” hiện công khai trên hồ sơ kỳ thủ.</p>
+        </div>
       </div>
       <div class="card">
         <h2>Danh sách phần thưởng</h2>
-        <div class="table-wrap"><table class="simple"><thead><tr><th>Ngày</th><th>Tài khoản</th><th>Loại</th><th>Phần thưởng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="rewards"></tbody></table></div>
+        <div class="table-wrap short"><table class="simple"><thead><tr><th>Ngày</th><th>Tài khoản</th><th>Loại</th><th>Phần thưởng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="rewards"></tbody></table></div>
       </div>
     </section>
 
     <!-- SAO LƯU -->
     <section id="tab-backup" class="tab" hidden>
       <div class="card">
-        <div class="card-head"><h2>Sao lưu dữ liệu</h2><button id="backup">Tạo bản sao lưu ngay</button></div>
+        <div class="card-head"><h2>Sao lưu dữ liệu</h2><button id="backup" class="primary" type="button">Tạo bản sao lưu ngay</button></div>
         <p class="muted small">Lưu tại data/backups, giữ 30 bản theo ngày; tự tạo sau mỗi lần đồng bộ. Nên tải về để cất giữ ngoài máy chủ. Phục hồi: dừng server rồi chạy <code>npm run restore -- data/backups/YYYY-MM-DD.json</code>.</p>
         <div id="backups" class="list"></div>
       </div>
     </section>
   </main>
 </div>
-<div id="toast" class="toast" role="status" hidden></div>
+
+<!-- Ngăn chi tiết giải -->
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-labelledby="d-title" hidden>
+  <div class="drawer-head">
+    <div><span class="eyebrow" id="d-date"></span><h2 id="d-title">Giải đấu</h2><div id="d-tags"></div></div>
+    <button class="icon-btn plain" id="d-close" type="button" aria-label="Đóng"><svg class="ui-icon" aria-hidden="true"><use href="/icons.svg#i-close"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="row" id="d-actions"></div>
+    <label>Ghi chú nội bộ (không hiện công khai)<textarea id="d-note" maxlength="200" rows="2"></textarea></label>
+    <div class="row"><button type="button" class="small" id="d-note-save">Lưu ghi chú</button><span class="muted small" id="d-meta"></span></div>
+    <h3>Kết quả</h3>
+    <table class="simple compact"><thead><tr><th class="num">Hạng</th><th>Kỳ thủ</th><th class="num">Điểm</th></tr></thead><tbody id="d-results"></tbody></table>
+    <button type="button" class="small ghost" id="d-more" hidden>Xem tất cả</button>
+  </div>
+</aside>
+
+<div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-action" class="small" hidden>Hoàn tác</button></div>
 <script src="/admin.js"></script>
 </body>
 </html>
